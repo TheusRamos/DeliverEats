@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: content:; connect-src *; frame-src 'self' https://*.firebaseapp.com; media-src *; object-src 'none';">
+  <title>DeliverEats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar">
+    <span>9:41</span><span>◉</span><span>●●● WiFi 🔋</span>
+  </div>
+  <!-- Badge de status de rede (Offline First) -->
+  <div class="network-badge online" id="network-badge">🟢 Online</div>
+
+  <!-- ═══ LOGIN ═══ -->
+  <div class="screen active" id="screen-login">
+    <div class="login-hero">
+      <div class="hero-emoji">🍔</div>
+      <div class="hero-text">
+        <h1>Comida <span>boa,</span><br>na sua porta.</h1>
+        <p>Peça agora e receba rápido</p>
+      </div>
+    </div>
+    <div class="login-body">
+      <div>
+        <div class="field-label">E-mail</div>
+        <input class="field" id="login-email" type="email" placeholder="seuemail@exemplo.com">
+      </div>
+      <div>
+        <div class="field-label">Senha</div>
+        <input class="field" id="login-pass" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" id="btn-login" data-label="Entrar →" onclick="doLogin()">Entrar →</button>
+      <div class="divider">ou</div>
+      <button class="btn-guest" onclick="goTo('register')">📝 &nbsp;Criar conta</button>
+      <div class="firebase-badge">🔒 Autenticado por <span>Firebase</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ CADASTRO ═══ -->
+  <div class="screen" id="screen-register">
+    <div class="login-hero" style="height:180px">
+      <div class="hero-emoji" style="font-size:70px;top:30px">🎉</div>
+      <div class="hero-text">
+        <h1 style="font-size:24px">Criar <span>conta</span></h1>
+        <p>Rápido, grátis e seguro</p>
+      </div>
+    </div>
+    <div class="login-body">
+      <div>
+        <div class="field-label">E-mail</div>
+        <input class="field" id="reg-email" type="email" placeholder="seuemail@exemplo.com">
+      </div>
+      <div>
+        <div class="field-label">Senha</div>
+        <input class="field" id="reg-pass" type="password" placeholder="Mín. 6 caracteres">
+      </div>
+      <div>
+        <div class="field-label">Confirmar Senha</div>
+        <input class="field" id="reg-pass2" type="password" placeholder="Repita a senha">
+      </div>
+      <button class="btn-primary" id="btn-register" data-label="Criar Conta →" onclick="doRegister()">Criar Conta →</button>
+      <button class="link-btn" onclick="goTo('login')">← Já tenho conta</button>
+      <div class="firebase-badge">🔒 Autenticado por <span>Firebase</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ CARDÁPIO ═══ -->
+  <div class="screen" id="screen-menu">
+    <div class="menu-header">
+      <div class="menu-top">
+        <div>
+          <div class="greeting" id="greeting-name">Olá! 👋</div>
+          <h2>O que vai pedir?</h2>
+        </div>
+        <div class="location-chip" onclick="showLocationModal()">📍 <span id="loc-text">Detectar</span></div>
+      </div>
+      <div class="search-bar">🔍 &nbsp;Buscar pratos, bebidas...</div>
+    </div>
+
+    <div class="cats">
+      <div class="cat active">Todos</div>
+      <div class="cat">🍔 Lanches</div>
+      <div class="cat">🍕 Pizzas</div>
+      <div class="cat">🍗 Grelhados</div>
+      <div class="cat">🥗 Saladas</div>
+      <div class="cat">🥤 Bebidas</div>
+      <div class="cat">🍨 Sobremesas</div>
+    </div>
+
+    <div class="section-title">⭐ Mais Pedidos</div>
+    <div class="items-grid">
+      <div class="item-card">
+        <div class="item-emoji">🍔</div>
+        <div class="item-info">
+          <div class="item-name">Smash Burger Clássico</div>
+          <div class="item-desc">Blend 180g, queijo cheddar, alface, tomate</div>
+          <div class="item-price">R$ 28,90</div>
+        </div>
+        <button class="item-add" onclick="addToCart('Smash Burger Clássico', 28.90)">+</button>
+      </div>
+      <div class="item-card">
+        <div class="item-emoji">🍕</div>
+        <div class="item-info">
+          <div class="item-name">Pizza Margherita</div>
+          <div class="item-desc">Molho de tomate, mussarela, manjericão</div>
+          <div class="item-price">R$ 42,00</div>
+        </div>
+        <button class="item-add" onclick="addToCart('Pizza Margherita', 42.00)">+</button>
+      </div>
+      <div class="item-card">
+        <div class="item-emoji">🍗</div>
+        <div class="item-info">
+          <div class="item-name">Frango Grelhado Fit</div>
+          <div class="item-desc">200g de peito grelhado, arroz integral, brócolis</div>
+          <div class="item-price">R$ 31,50</div>
+        </div>
+        <button class="item-add" onclick="addToCart('Frango Grelhado Fit', 31.50)">+</button>
+      </div>
+      <div class="item-card">
+        <div class="item-emoji">🌮</div>
+        <div class="item-info">
+          <div class="item-name">Tacos de Carne (3 un.)</div>
+          <div class="item-desc">Carne temperada, guacamole, pico de gallo</div>
+          <div class="item-price">R$ 35,00</div>
+        </div>
+        <button class="item-add" onclick="addToCart('Tacos de Carne', 35.00)">+</button>
+      </div>
+    </div>
+
+    <div class="section-title">🔥 Promoções</div>
+    <div class="items-grid" style="margin-bottom:100px">
+      <div class="item-card">
+        <div class="item-emoji">🥤</div>
+        <div class="item-info">
+          <div class="item-name">Combo Burger + Suco</div>
+          <div class="item-desc">Burger smash + suco 500ml à escolha</div>
+          <div class="item-price" style="color:var(--accent2)">R$ 38,90 <span style="color:var(--muted);font-size:12px;text-decoration:line-through">R$ 47,80</span></div>
+        </div>
+        <button class="item-add" onclick="addToCart('Combo Burger + Suco', 38.90)">+</button>
+      </div>
+    </div>
+
+    <!-- Cart bar -->
+    <div class="cart-bar" id="cart-bar" style="display:none" onclick="confirmOrder()">
+      <div class="cb-left">
+        <div class="cart-count" id="cart-count">0</div>
+        <div class="cart-label">Ver Carrinho</div>
+      </div>
+      <div class="cart-total" id="cart-total">R$ 0,00</div>
+    </div>
+  </div>
+
+  <!-- ═══ ACOMPANHAMENTO ═══ -->
+  <div class="screen" id="screen-track">
+    <div class="track-header">
+      <h2>Seu Pedido 🛵</h2>
+      <p>Acompanhamento em tempo real via Firebase</p>
+    </div>
+
+    <!-- Mostra quando há pedido ativo -->
+    <div id="order-active-view">
+      <div class="order-card">
+        <div class="order-id"   id="order-id-text">#PED-XXXXX · Aguardando...</div>
+        <div class="order-name" id="order-name-text">—</div>
+        <div class="order-items"id="order-items-text">—</div>
+        <div class="order-price"id="order-price-text">—</div>
+      </div>
+
+      <div class="steps">
+        <div class="step active">
+          <div class="step-dot">📋</div>
+          <div class="step-info">
+            <h4>Pedido Recebido</h4>
+            <p>Seu pedido foi confirmado</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot">👨‍🍳</div>
+          <div class="step-info">
+            <h4>Em Preparação</h4>
+            <p>A cozinha está preparando tudo</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot">🛵</div>
+          <div class="step-info">
+            <h4>Saiu para Entrega</h4>
+            <p>O entregador está a caminho</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-dot">🏠</div>
+          <div class="step-info">
+            <h4>Entregue</h4>
+            <p>Aproveite sua refeição!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="delivery-panel" id="delivery-panel">
+        <div class="delivery-panel-top">
+          <div class="delivery-icon" id="delivery-icon">⏱️</div>
+          <div class="delivery-copy">
+            <div class="delivery-kicker">Previsão de entrega</div>
+            <h3 id="delivery-estimate-text">35–50 min</h3>
+            <p id="delivery-status-note">Assim que o restaurante atualizar o status, essa área acompanha a etapa do pedido.</p>
+          </div>
+        </div>
+
+        <div class="delivery-mini-grid">
+          <div class="delivery-mini-card">
+            <span>Canal</span>
+            <strong>WhatsApp</strong>
+          </div>
+          <div class="delivery-mini-card">
+            <span>Atualização</span>
+            <strong>Firebase</strong>
+          </div>
+        </div>
+
+        <button class="delivery-action" onclick="abrirWhatsAppAcompanhamento()">💬 Falar sobre meu pedido</button>
+      </div>
+    </div>
+
+    <!-- Mostra quando não há pedido -->
+    <div class="no-order-msg" id="no-order-view" style="display:none">
+      <span class="big">🛵</span>
+      Você ainda não fez nenhum pedido.<br>
+      Vá ao cardápio e escolha o que quiser!
+    </div>
+  </div>
+
+  <!-- ═══ HISTÓRICO ═══ -->
+
+  <div class="screen" id="screen-history" style="overflow-y:auto; padding-bottom:80px;">
+    <div class="track-header">
+      <h2>Seu Histórico 🕰️</h2>
+      <p>Últimos 5 produtos que você pediu</p>
+    </div>
+    <div id="history-items" style="padding: 0 22px;">
+      </div>
+  </div>
+
+  <!-- ═══ PERFIL ═══ -->
+  <div class="screen" id="screen-profile">
+    <div class="profile-hero">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profile-avatar-text">JE</div>
+        <div class="profile-avatar-badge">✓</div>
+      </div>
+      <div class="profile-name" id="profile-name-text">—</div>
+      <div class="profile-email" id="profile-email-text">—</div>
+      <div class="profile-since" id="profile-since-text">Membro desde —</div>
+      <div class="profile-stats">
+        <div class="profile-stat">
+          <span>Status</span>
+          <strong>Ativo</strong>
+        </div>
+        <div class="profile-stat">
+          <span>Pedidos</span>
+          <strong id="profile-orders-count">—</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-section">
+      <div class="profile-section-title">Informações da conta</div>
+      <div class="profile-card">
+        <div class="profile-row">
+          <div class="profile-row-icon">📧</div>
+          <div class="profile-row-info">
+            <div class="profile-row-label">E-mail</div>
+            <div class="profile-row-value" id="profile-email-detail">—</div>
+          </div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-row-icon">🔑</div>
+          <div class="profile-row-info">
+            <div class="profile-row-label">Senha</div>
+            <div class="profile-row-value">••••••••</div>
+          </div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-row-icon">📱</div>
+          <div class="profile-row-info">
+            <div class="profile-row-label">ID do usuário</div>
+            <div class="profile-row-value" id="profile-uid-text" style="font-size:11px;color:var(--muted)">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-section">
+      <div class="profile-section-title">Autenticação</div>
+      <div class="profile-card">
+        <div class="profile-row">
+          <div class="profile-row-icon">🔒</div>
+          <div class="profile-row-info">
+            <div class="profile-row-label">Provedor</div>
+            <div class="profile-row-value">Firebase Auth · E-mail/Senha</div>
+          </div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-row-icon">☁️</div>
+          <div class="profile-row-info">
+            <div class="profile-row-label">Banco de dados</div>
+            <div class="profile-row-value">Firestore + SQLite Local</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-logout-profile" onclick="doLogout()">🚪 Sair da conta</button>
+  </div>
+
+  
+  <!-- ── BOTTOM NAV ── -->
+ <div class="bottom-nav" id="bottom-nav">
+    <div class="nav-item active" onclick="goTo('menu')" id="nav-menu">
+      <div class="nav-icon">🏠</div><div>Início</div>
+    </div>
+    <div class="nav-item" onclick="loadMyOrders(); goTo('track')" id="nav-track">
+      <div class="nav-icon">🛵</div><div>Pedido</div>
+    </div>
+    <div class="nav-item" onclick="loadHistory(); goTo('history')" id="nav-history">
+      <div class="nav-icon">🕰️</div><div>Histórico</div>
+    </div>
+    <div class="nav-item" onclick="loadProfile(); goTo('profile')" id="nav-profile">
+      <div class="nav-icon">👤</div><div>Perfil</div>
+    </div>
+  </div>
+
+<!-- Modal Localização -->
+<div class="modal-overlay" id="modal-location">
+  <div class="modal">
+    <h3>📍 Sua Localização</h3>
+    <p>Permita o acesso para calcular o tempo de entrega e verificar se atendemos na sua região.</p>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('modal-location')">Agora não</button>
+      <button class="btn-primary" onclick="detectLocation()" style="flex:1">Permitir Acesso</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmar Pedido -->
+<div class="modal-overlay" id="modal-order">
+  <div class="modal">
+    <h3>Seu Carrinho</h3>
+    <div id="modal-order-content" style="max-height: 250px; overflow-y: auto; margin-bottom: 20px;">
+      </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal('modal-order')">Voltar</button>
+      <button class="btn-primary" onclick="placeOrder()">Confirmar 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span id="toast-msg">✓ Feito!</span>
+</div>
+
+  <!-- Cordova precisa desse arquivo no APK. Ele é gerado automaticamente ao compilar. -->
+  <script src="cordova.js"></script>
+
+  <!-- Firebase em modo compat para funcionar melhor dentro do WebView do Cordova. -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <script src="js/state.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/local-db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

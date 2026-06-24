@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="br.com.delivereats.app" version="1.0.0"
+  xmlns="http://www.w3.org/ns/widgets"
+  xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
+  <name>DeliverEats</name>
+  <description>Aplicativo de delivery desenvolvido com Apache Cordova, Firebase e SQLite local.</description>
+  <author email="matheusramosvvv@gmail.com">Matheus Ramos</author>
+
+  <!-- CORREÇÃO DO BUG DO LOCALHOST:
+       O Cordova deve abrir o arquivo local dentro da pasta www.
+       Não use http://localhost, http://127.0.0.1 ou URL de live server aqui. -->
+  <content src="index.html" />
+
+  <preference name="Orientation" value="portrait" />
+  <preference name="Fullscreen" value="false" />
+  <preference name="DisallowOverscroll" value="true" />
+  <preference name="AndroidInsecureFileModeEnabled" value="true" />
+  <preference name="AndroidLaunchMode" value="singleTop" />
+
+  <!-- Libera internet, Firebase, fontes e links externos como WhatsApp. -->
+  <access origin="*" />
+  <allow-navigation href="*" />
+  <allow-intent href="http://*/*" />
+  <allow-intent href="https://*/*" />
+  <allow-intent href="tel:*" />
+  <allow-intent href="sms:*" />
+  <allow-intent href="mailto:*" />
+  <allow-intent href="geo:*" />
+  <allow-intent href="whatsapp://*" />
+
+
+
+  <!-- Plugins necessários -->
+  <plugin name="cordova-plugin-inappbrowser" spec="^6.0.0" />
+  <plugin name="cordova-sqlite-storage" spec="^6.1.0" />
+
+  <platform name="android">
+    <preference name="android-minSdkVersion" value="23" />
+    <preference name="android-targetSdkVersion" value="35" />
+  </platform>
+</widget>
